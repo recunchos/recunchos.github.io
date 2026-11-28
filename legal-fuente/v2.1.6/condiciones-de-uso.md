@@ -1,12 +1,12 @@
 # Condiciones de uso
 
-**VERSIÓN v2.1.5 (Recunchos) — APROBADA por el titular el 01/11/2026**
+**VERSIÓN v2.1.6 (Recunchos) — APROBADA por el titular el 28/11/2026**
 
-Entrada en vigor: v2: 31 de octubre de 2026; v2.1: 31 de octubre de 2026 (cambio de denominación y detalle del uso de la ubicación); v2.1.1: 31 de octubre de 2026 (nuevo correo de contacto); v2.1.2: 31 de octubre de 2026; v2.1.3: 31 de octubre de 2026 (nueva dirección web); v2.1.4: 1 de noviembre de 2026 (canal de oposición por correo); v2.1.5: 1 de noviembre de 2026 (perfiles públicos, Expo como encargado y detalle de la baja). Última actualización: 1 de noviembre de 2026
+Entrada en vigor: v2: 31 de octubre de 2026; v2.1: 31 de octubre de 2026 (cambio de denominación y detalle del uso de la ubicación); v2.1.1: 31 de octubre de 2026 (nuevo correo de contacto); v2.1.2: 31 de octubre de 2026; v2.1.3: 31 de octubre de 2026 (nueva dirección web); v2.1.4: 1 de noviembre de 2026 (canal de oposición por correo); v2.1.5: 1 de noviembre de 2026 (perfiles públicos, Expo como encargado y detalle de la baja); v2.1.6: 28 de noviembre de 2026 (retirada del NIF y del domicilio del titular). Última actualización: 28 de noviembre de 2026
 
 ## 4.1 Quiénes somos y qué regulan estas condiciones
 
-Estas condiciones regulan el uso de Recunchos, un servicio de Luis Álvarez Tejero, NIF 34628498C, domicilio en Teixugueiras 19, portal 4, 1.º B, 36212 Vigo (Pontevedra), correo holarecunchos@hotmail.com. Al crear una cuenta las aceptas. Puedes consultar el mapa y las fichas sin cuenta. Los datos personales se rigen por la Política de privacidad.
+Estas condiciones regulan el uso de Recunchos, un servicio gratuito del titular de Recunchos, persona física identificada en el apartado 1 de la Política de privacidad, correo holarecunchos@hotmail.com. Al crear una cuenta las aceptas. Puedes consultar el mapa y las fichas sin cuenta. Los datos personales se rigen por la Política de privacidad.
 
 ## 4.2 Edad y cuenta
 

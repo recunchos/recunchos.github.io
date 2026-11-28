@@ -13,7 +13,7 @@
     var I = window.RecunchosIdioma;
     var ui = I && I.lang ? I.lang() : "gl";
     var body = "Ficha: " + (name || "") + "\nEnlace: " + location.href +
-      "\nIdioma de la interfaz: " + ui + "\nTexto legal mostrado: es v2.1.5\nMotivo:\n";
+      "\nIdioma de la interfaz: " + ui + "\nTexto legal mostrado: es v2.1.6\nMotivo:\n";
     return "mailto:holarecunchos@hotmail.com?subject=" + encodeURIComponent("Denunciar") +
       "&body=" + encodeURIComponent(body);
   }

@@ -222,10 +222,10 @@
           age_confirmed_18_at: stamp,
           terms_accepted_at: stamp,
           privacy_acknowledged_at: stamp,
-          legal_text_version: "v2.1.5",
+          legal_text_version: "v2.1.6",
           legal_text_language: "es",
           ui_language: uiLang,
-          legal_shown: "es:v2.1.5"
+          legal_shown: "es:v2.1.6"
         },
         email_redirect_to: WEB_CONFIRM
       })

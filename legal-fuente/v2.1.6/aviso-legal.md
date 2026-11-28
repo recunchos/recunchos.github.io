@@ -1,16 +1,14 @@
 # Aviso legal
 
-**VERSIÓN v2.1.5 (Recunchos) — APROBADA por el titular el 01/11/2026**
+**VERSIÓN v2.1.6 (Recunchos) — APROBADA por el titular el 28/11/2026**
 
-Entrada en vigor: v2: 31 de octubre de 2026; v2.1: 31 de octubre de 2026 (cambio de denominación y detalle del uso de la ubicación); v2.1.1: 31 de octubre de 2026 (nuevo correo de contacto); v2.1.2: 31 de octubre de 2026; v2.1.3: 31 de octubre de 2026 (nueva dirección web); v2.1.4: 1 de noviembre de 2026 (canal de oposición por correo); v2.1.5: 1 de noviembre de 2026 (perfiles públicos, Expo como encargado y detalle de la baja). Última actualización: 1 de noviembre de 2026
+Entrada en vigor: v2: 31 de octubre de 2026; v2.1: 31 de octubre de 2026 (cambio de denominación y detalle del uso de la ubicación); v2.1.1: 31 de octubre de 2026 (nuevo correo de contacto); v2.1.2: 31 de octubre de 2026; v2.1.3: 31 de octubre de 2026 (nueva dirección web); v2.1.4: 1 de noviembre de 2026 (canal de oposición por correo); v2.1.5: 1 de noviembre de 2026 (perfiles públicos, Expo como encargado y detalle de la baja); v2.1.6: 28 de noviembre de 2026 (retirada del NIF y del domicilio del titular). Última actualización: 28 de noviembre de 2026
 
 ## 1.1 Titular del sitio y de la aplicación
 
-En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico (LSSI), se informa de que el sitio web https://recunchos.github.io/, la aplicación web https://recunchos.github.io/app/ y las aplicaciones móviles «Recunchos» (en adelante, «Recunchos») son titularidad de:
+Se informa de que el sitio web https://recunchos.github.io/, la aplicación web https://recunchos.github.io/app/ y las aplicaciones móviles «Recunchos» (en adelante, «Recunchos») son titularidad de:
 
-- Titular: Luis Álvarez Tejero, persona física.
-- NIF: 34628498C.
-- Domicilio: Teixugueiras 19, portal 4, 1.º B, 36212 Vigo (Pontevedra), España.
+- Titular: persona física identificada en el apartado 1 de la Política de privacidad, que ofrece Recunchos de forma gratuita y sin actividad económica.
 - Correo electrónico: holarecunchos@hotmail.com.
 
 El titular no está inscrito en el Registro Mercantil (no es una sociedad), no ejerce una profesión regulada y no está adherido a códigos de conducta.

@@ -3,7 +3,7 @@
   var VIEW = "recunchos.idioma.visto";
   var LANGS = ["gl", "es", "eu", "ca"];
   var NAMES = { gl: "Galego", es: "Castellano", eu: "Euskara", ca: "Català" };
-  var LEGAL_VERSION = "v2.1.5";
+  var LEGAL_VERSION = "v2.1.6";
   var LEGAL_LANG = "es";
   var current = "gl";
 
