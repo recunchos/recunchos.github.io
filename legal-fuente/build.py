@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Regenera el cuerpo público de los seis textos desde la fuente v2.1.5.
+"""Regenera el cuerpo público de los seis textos desde la fuente v2.1.6.
 
 No traduce. El cuerpo queda en castellano, que es el maestro aprobado.
 
-La versión y la fecha del maestro (v2.1.5, 1 de noviembre de 2026) no se reescriben.
+La versión y la fecha del maestro (v2.1.6, 28 de noviembre de 2026) no se reescriben.
 La fecha real de sincronización de la web se anota aparte, en
 legal-fuente/sincronizacion-web.txt, y solo cuando se publique.
 Este pie no afirma que la web ya se haya publicado ni una aceptación retroactiva.
@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = Path(__file__).resolve().parent / "v2.1.5"
+SRC = Path(__file__).resolve().parent / "v2.1.6"
 OUT = {
     "aviso-legal.md": ROOT / "aviso-legal.html",
     "privacidad.md": ROOT / "privacidad.html",
@@ -33,7 +33,7 @@ TITLES = {
     "consentimiento-registro.md": "Consentimiento en el registro · Recunchos",
 }
 NOTICE_GL = (
-    "Texto legal aprobado en castelán, versión v2.1.5, do 1 de novembro de 2026. "
+    "Texto legal aprobado en castelán, versión v2.1.6, do 28 de novembro de 2026. "
     "É o mesmo contido en todos os idiomas da interface. Non hai tradución revisada: "
     "o que les aquí é o texto mestre en castelán."
 )
@@ -134,7 +134,7 @@ def markdown_to_html(md: str) -> str:
 
 
 SHELL = """<!doctype html>
-<html lang="gl" data-legal-version="v2.1.5" data-legal-lang="es">
+<html lang="gl" data-legal-version="v2.1.6" data-legal-lang="es">
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://fwfwfbtzarmwalfaxelh.supabase.co">
 <script src="/frame-guard.js"></script>
