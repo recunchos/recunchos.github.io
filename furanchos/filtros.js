@@ -48,12 +48,19 @@
     date.setUTCDate(date.getUTCDate() + days);
     return date.toISOString().slice(0, 10);
   }
+  function hasSeasonDates(row) {
+    return Boolean(row.season_start && row.season_end);
+  }
+  function seasonLabelThisYear(row) {
+    return String(row.season_label || "").indexOf("2026-27") !== -1;
+  }
   function inSeason(row, today) {
-    if (!row.season_start || !row.season_end) return false;
-    return row.season_start <= today && today <= row.season_end;
+    if (hasSeasonDates(row)) return row.season_start <= today && today <= row.season_end;
+    if (row.opens_on && row.opens_on <= today) return true;
+    return seasonLabelThisYear(row);
   }
   function announcedOpen(row, today) {
-    var next = row.opens_on && row.opens_on > today ? row.opens_on : (row.season_start && row.season_start > today ? row.season_start : "");
+    var next = row.opens_on && row.opens_on >= today ? row.opens_on : (row.season_start && row.season_start >= today ? row.season_start : "");
     if (!next) return "";
     return next > plusDays(today, 16) ? "" : next;
   }
@@ -159,7 +166,7 @@
       else if (state !== "open") return "reject";
     }
     if (filters.inSeason) {
-      if (!row.season_start || !row.season_end) unknown = true;
+      if (!hasSeasonDates(row) && !(row.opens_on && row.opens_on <= clock.date) && !seasonLabelThisYear(row)) unknown = true;
       else if (!inSeason(row, clock.date)) return "reject";
     }
     return unknown ? "unknown" : "match";
