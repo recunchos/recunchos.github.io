@@ -41,6 +41,28 @@ const open = run(conDatos, { openNow: true });
 if (names(open).join() !== "Casa A" || open.code !== "partial") throw new Error("open now " + open.code + names(open));
 if (names(run(conDatos, { inSeason: true })).join() !== "Casa A") throw new Error("season known");
 if (names(run(conDatos, { opensSoon: true })).join() !== "Casa B") throw new Error("soon");
+const dec3 = { date: "2026-12-03", weekday: 4, minutes: 12 * 60 };
+function onDec3(rows, extra) {
+  return F.outcome(rows.map(mark), Object.assign({}, blank, extra), dec3, null);
+}
+const apertura = [
+  { fixture: "prueba", name: "Iglesario", province: "Pontevedra", municipality: "Vigo", opens_on: "2026-12-03", season_start: null, season_end: null, season_label: "a partir del 3 de diciembre de 2026", hours: [], closed: false, today_status: null },
+  { fixture: "prueba", name: "Toural", province: "Pontevedra", municipality: "Vigo", opens_on: "2026-12-03", season_start: null, season_end: null, season_label: "a partir del 3 de diciembre de 2026", hours: [], closed: false, today_status: null },
+  { fixture: "prueba", name: "Miniño", province: "Pontevedra", municipality: "Redondela", opens_on: "2026-12-04", season_start: null, season_end: null, season_label: "a partir del 4 de diciembre de 2026", hours: [], closed: false, today_status: null },
+  { fixture: "prueba", name: "Lejos", province: "Pontevedra", municipality: "Poio", opens_on: "2026-12-20", season_start: null, season_end: null, hours: [], closed: false, today_status: null },
+  { fixture: "prueba", name: "Ya pasó", province: "Pontevedra", municipality: "Moaña", opens_on: "2026-12-01", season_start: null, season_end: null, hours: [], closed: false, today_status: null },
+  { fixture: "prueba", name: "Etiqueta", province: "Pontevedra", municipality: "Pontevedra", opens_on: null, season_start: null, season_end: null, season_label: "temporada 2026-27", hours: [], closed: false, today_status: null },
+  { fixture: "prueba", name: "Sin dato", province: "Pontevedra", municipality: "Poio", opens_on: null, season_start: null, season_end: null, season_label: "", hours: [], closed: false, today_status: null },
+  { fixture: "prueba", name: "Inicio hoy", province: "Pontevedra", municipality: "Poio", opens_on: null, season_start: "2026-12-03", season_end: "2027-02-28", hours: [], closed: false, today_status: null }
+];
+if (names(onDec3(apertura, { opensSoon: true })).join() !== "Iglesario,Toural,Miniño,Inicio hoy") {
+  throw new Error("el día de apertura cuenta en abre pronto: " + names(onDec3(apertura, { opensSoon: true })).join());
+}
+const temporada = onDec3(apertura, { inSeason: true });
+if (names(temporada).join() !== "Iglesario,Toural,Ya pasó,Etiqueta,Inicio hoy") {
+  throw new Error("temporada sin fechas: " + names(temporada).join() + " " + temporada.code);
+}
+if (F.openState(apertura[0], dec3) !== "unknown") throw new Error("en temporada no significa abierto ahora");
 if (names(run(conDatos, { text: "vigo" })).join() !== "Casa B") throw new Error("text");
 if (run(conDatos, {}).code !== "ok" || run(conDatos, {}).rows.length !== 3) throw new Error("reset");
 if (names(run(conDatos, { radiusKm: 5, origin: F.PONTEVEDRA })).indexOf("Casa C") !== -1) throw new Error("radius");
