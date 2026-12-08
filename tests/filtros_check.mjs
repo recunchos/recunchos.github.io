@@ -40,7 +40,7 @@ if (F.openState(conDatos[2], clock) !== "unknown") throw new Error("closed false
 const open = run(conDatos, { openNow: true });
 if (names(open).join() !== "Casa A" || open.code !== "partial") throw new Error("open now " + open.code + names(open));
 if (names(run(conDatos, { inSeason: true })).join() !== "Casa A") throw new Error("season known");
-if (names(run(conDatos, { opensSoon: true })).join() !== "Casa B") throw new Error("soon");
+if (names(run(conDatos, { opensSoon: true })).join() !== "Casa A") throw new Error("soon " + names(run(conDatos, { opensSoon: true })).join());
 const dec3 = { date: "2026-12-03", weekday: 4, minutes: 12 * 60 };
 function onDec3(rows, extra) {
   return F.outcome(rows.map(mark), Object.assign({}, blank, extra), dec3, null);

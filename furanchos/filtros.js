@@ -59,6 +59,168 @@
     if (row.opens_on && row.opens_on <= today) return true;
     return seasonLabelThisYear(row);
   }
+  /* ===== «Abre pronto» = locales que abren hoy (horario semanal, festivos o
+     apertura especial por fecha) + aperturas de temporada de hoy o próximas.
+     No marca «abierto ahora» ni usa horas: solo mira qué días abre. ===== */
+  var DAY_WORD = "(domingos?|lunes|martes|miercoles|jueves|viernes|sabados?)";
+  var MONTH_WORD = "(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)";
+  var DAY_NUM = { domingo: 0, lunes: 1, martes: 2, miercoles: 3, jueves: 4, viernes: 5, sabado: 6 };
+  var MONTH_NUM = { enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6, julio: 7, agosto: 8, septiembre: 9, setiembre: 9, octubre: 10, noviembre: 11, diciembre: 12 };
+
+  function foldText(value) {
+    var text = String(value || "").toLowerCase();
+    return text.normalize ? text.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : text;
+  }
+  function dayNum(word) {
+    var key = word;
+    if (key !== "lunes" && key !== "martes" && key !== "miercoles" && key !== "jueves" && key !== "viernes") key = key.replace(/s$/, "");
+    return DAY_NUM[key];
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function isoOf(y, m, d) {
+    var date = new Date(Date.UTC(y, m - 1, d));
+    if (date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) return "";
+    return y + "-" + pad2(m) + "-" + pad2(d);
+  }
+  function isoPlus(iso, days) { return plusDays(iso, days); }
+  function weekdayOfIso(iso) {
+    var p = iso.split("-");
+    return new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]))).getUTCDay();
+  }
+  function easterSunday(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4;
+    var f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    var h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4;
+    var l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    var month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+    return isoOf(y, month, day);
+  }
+  /* Festivos nacionales y de Galicia (sin festivos locales). */
+  function isFestivo(iso) {
+    var y = Number(iso.slice(0, 4));
+    var easter = easterSunday(y);
+    var fixed = ["01-01", "01-06", "05-01", "05-17", "07-25", "08-15", "10-12", "11-01", "12-06", "12-08", "12-25"];
+    for (var i = 0; i < fixed.length; i++) if (iso === y + "-" + fixed[i]) return true;
+    return iso === isoPlus(easter, -3) || iso === isoPlus(easter, -2);
+  }
+  function isVispera(iso) { return isFestivo(isoPlus(iso, 1)); }
+
+  /* Estado de temporada para «Abre pronto»: cerrado | pendiente | abierto | futuro | terminado | desconocido */
+  function seasonStateForSoon(row, today) {
+    var label = foldText(row.season_label);
+    if (label.indexOf("cerrado por esta temporada") !== -1) return "cerrado";
+    if (label.indexOf("por confirmar") !== -1) return "pendiente";
+    if (row.season_start && row.season_end) {
+      if (row.season_start <= today && today <= row.season_end) return "abierto";
+      return row.season_start > today ? "futuro" : "terminado";
+    }
+    if (row.opens_on) return row.opens_on <= today ? "abierto" : "futuro";
+    var re = /\b(20\d{2})\s*-\s*(\d{2})\b/g, m;
+    while ((m = re.exec(label))) {
+      var y = Number(m[1]);
+      if (Number(m[2]) !== (y + 1) % 100) continue;
+      if (label.indexOf("abierto") !== -1 && y + "-12-01" <= today && today <= (y + 1) + "-07-31") return "abierto";
+    }
+    return "desconocido";
+  }
+
+  function clausesOf(note) {
+    var text = foldText(note).replace(/\n/g, ". ");
+    return text.split(/[.;|]/).map(function (c) { return c.trim(); }).filter(Boolean);
+  }
+  function weeklyFromNote(note) {
+    var opens = {}, closed = {}, festivos = false, visperas = false;
+    clausesOf(note).forEach(function (clause) {
+      var cl = clause.replace(new RegExp(DAY_WORD + "\\s+\\d{1,2}\\s+de\\s+" + MONTH_WORD, "g"), " ");
+      var isClosed = /\bcerrad[oa]s?\b/.test(cl);
+      var target = isClosed ? closed : opens;
+      if (cl.indexOf("todos los dias") !== -1 || cl.indexOf("de lunes a domingo") !== -1) {
+        for (var k = 0; k < 7; k++) target[k] = true;
+      }
+      var ranges = [];
+      var rangeRe = new RegExp("\\b(?:de\\s+)?" + DAY_WORD + "\\s+(?:a|al|hasta)\\s+" + DAY_WORD, "g");
+      var m;
+      while ((m = rangeRe.exec(cl))) {
+        ranges.push([m.index, m.index + m[0].length]);
+        var a = dayNum(m[1]), b = dayNum(m[2]), d = a;
+        for (var guard = 0; guard < 7; guard++) {
+          target[d] = true;
+          if (d === b) break;
+          d = (d + 1) % 7;
+        }
+      }
+      var dayRe = new RegExp(DAY_WORD, "g");
+      while ((m = dayRe.exec(cl))) {
+        var inside = ranges.some(function (r) { return r[0] <= m.index && m.index < r[1]; });
+        if (!inside) target[dayNum(m[1])] = true;
+      }
+      if (!isClosed) {
+        if (/\bfestivos?\b/.test(cl)) festivos = true;
+        if (/\bvisperas?\b/.test(cl)) visperas = true;
+      }
+    });
+    Object.keys(closed).forEach(function (d) { delete opens[d]; });
+    return { opens: opens, closed: closed, festivos: festivos, visperas: visperas };
+  }
+  function specialDatesFromNote(note, year) {
+    var text = foldText(note);
+    var opens = {}, closed = {};
+    var re = new RegExp(DAY_WORD + "\\s+(\\d{1,2})\\s+de\\s+" + MONTH_WORD + "(?:\\s+de\\s+(\\d{4}))?", "g");
+    var m;
+    while ((m = re.exec(text))) {
+      var yr = m[4] ? Number(m[4]) : year;
+      var iso = isoOf(yr, MONTH_NUM[m[3]], Number(m[2]));
+      if (!iso) continue;
+      var start = Math.max(text.lastIndexOf(".", m.index), text.lastIndexOf(";", m.index)) + 1;
+      var dot = text.indexOf(".", m.index + m[0].length), semi = text.indexOf(";", m.index + m[0].length);
+      var end = text.length;
+      if (dot !== -1) end = Math.min(end, dot);
+      if (semi !== -1) end = Math.min(end, semi);
+      var clause = text.slice(start, end);
+      if (/cerrad/.test(clause)) closed[iso] = true; else opens[iso] = true;
+    }
+    return { opens: opens, closed: closed };
+  }
+  function structuredDays(row) {
+    var out = {};
+    (Array.isArray(row.hours) ? row.hours : []).forEach(function (slot) {
+      if (slot && Array.isArray(slot.days)) slot.days.forEach(function (d) { if (typeof d === "number") out[d] = true; });
+    });
+    return out;
+  }
+
+  /** ¿Entra la ficha en «Abre pronto» el día `today` (AAAA-MM-DD, Madrid)? */
+  function opensSoonToday(row, today) {
+    var state = seasonStateForSoon(row, today);
+    if (row.closed === true || state === "cerrado") return false;
+    var stamp = String(row.today_status_on || "").slice(0, 10);
+    if (row.today_status && stamp === today) {
+      if (row.today_status === "cerrado") return false;
+      if (row.today_status === "abierto" || row.today_status === "abrimos") return true;
+    }
+    if (state === "pendiente") return false;
+    var limit = plusDays(today, 16);
+    var cands = [row.opens_on, row.season_start];
+    for (var i = 0; i < cands.length; i++) {
+      if (cands[i] && today <= cands[i] && cands[i] <= limit) return true;
+    }
+    if (state !== "abierto") return false;
+    var note = row.hours_note || "";
+    var special = specialDatesFromNote(note, Number(today.slice(0, 4)));
+    if (special.closed[today]) return false;
+    if (special.opens[today]) return true;
+    var weekly = weeklyFromNote(note);
+    var days = weekly.opens;
+    var extra = structuredDays(row);
+    Object.keys(extra).forEach(function (d) { days[d] = true; });
+    var wd = weekdayOfIso(today);
+    if (weekly.closed[wd]) return false;
+    if (days[wd]) return true;
+    if (weekly.festivos && isFestivo(today)) return true;
+    if (weekly.visperas && isVispera(today)) return true;
+    return false;
+  }
+
   function announcedOpen(row, today) {
     var next = row.opens_on && row.opens_on >= today ? row.opens_on : (row.season_start && row.season_start >= today ? row.season_start : "");
     if (!next) return "";
@@ -140,7 +302,7 @@
     if (filters.zone !== "all" && zoneFor(row.municipality) !== filters.zone) return false;
     if (filters.wine !== "all" && list(row.wine_types).indexOf(filters.wine) === -1) return false;
     if (filters.food !== "all" && list(row.food).indexOf(filters.food) === -1) return false;
-    if (filters.opensSoon && !announcedOpen(row, clock.date)) return false;
+    if (filters.opensSoon && !opensSoonToday(row, clock.date)) return false;
     if (filters.radiusKm != null && origin && distanceKm(origin, row) > filters.radiusKm) return false;
     var text = String(filters.text || "").trim().toLowerCase();
     if (!text) return true;
@@ -251,6 +413,7 @@
     outcome: outcome,
     coverage: coverage,
     openState: openState,
+    opensSoonToday: opensSoonToday,
     clockFrom: clockFrom,
     sortRecommended: sortRecommended,
     sortDistance: sortDistance,
